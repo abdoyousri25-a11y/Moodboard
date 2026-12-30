@@ -86,3 +86,19 @@ h1 u,.sh u{position:relative;text-decoration:none;color:#ecc765;white-space:nowr
 html.dk{--bg:#16140f;--ink:#f2ecdf;--sf:#221f18;--mu:#c6b893;--gt:#dcb44f;--ln:#3b3528;color-scheme:dark}
 .dk header img,.dk .fo img{filter:brightness(0) invert(1)}.dk .pt,.dk .pj,.dk .card,.dk .pc>div,.dk .tb a,.dk .tb button,.dk .chip,.dk .hs,.dk .pk,.dk .zz textarea,.dk .ph:not(.d2),.dk .send.alt,.dk .ak input{background:var(--sf)}.dk .tb a.on,.dk .tb button.on,.dk .chip.on{background:var(--ac)}.dk .pk.on{background:var(--red)}.dk .ft div{background:#2a261d}.dk .top p,.dk .cr,.dk .hint,.dk .emp,.dk h2 small,.dk .card .cm,.dk .bn a,.dk .gh small{color:var(--mu)}.dk .bn a.on{color:var(--gt)}.dk .tb,.dk .grp>h2,.dk .bar{border-color:var(--ln)}.dk .top{background-image:none}.dk #toast{color:#16140f}.dk .fx p b,.dk .pt p b{color:var(--ink)}.dk .ak form{border-top:1px solid var(--ln)}
 #sp{--bg:#fbfaf6;color:#1a1a1c}
+
+/* v8: our own background: herringbone floor + gold architectural lines */
+html{background:var(--bg)}body{background:url(bg.png) 0 0/147px;background-color:var(--bg)}html.dk body{background-image:url(bgd.png)}.top{background-image:none}.tb,.zz{background-image:none}
+#ln{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}main.v{position:relative;z-index:1}.hx,.hero,.cv,.mbn,.se.alt{isolation:isolate}
+#ln svg,.lw svg{position:absolute;width:clamp(170px,30vw,340px);height:auto;fill:none;stroke:#b08a2e;stroke-width:1.3;overflow:visible}#ln .c1{left:0;top:64px}.c2{right:0;bottom:0;rotate:180deg}.lw .c1{left:0;top:0}
+#ln path,.lw path{stroke-dasharray:1;opacity:.5;vector-effect:non-scaling-stroke}#ln.go path:not(.gl){animation:lw 1.7s cubic-bezier(.5,0,.2,1) calc(var(--i)*.13s) both}.lw path:not(.gl){animation:lw 2.2s cubic-bezier(.5,0,.2,1) calc(.3s + var(--i)*.16s) both}@keyframes lw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+#ln .gl,.lw .gl{stroke:#f3cf6a;stroke-width:2.2;opacity:0;stroke-dasharray:.13 1;animation:gl 9s linear calc(2.4s + var(--i)*1.1s) infinite}@keyframes gl{0%{stroke-dashoffset:.13;opacity:0}4%{opacity:.95}34%{opacity:.95}40%,to{stroke-dashoffset:-1;opacity:0}}
+.lw{position:absolute;inset:0;z-index:1;pointer-events:none}.lw svg{stroke:#e3bd5b}.lw .c1{top:64px}
+@media(min-width:860px){#ln .c1,.lw .c1{top:70px}}@media(max-width:859px){#ln .c2{bottom:62px}.lw .c2{bottom:62px}}
+.w,.se:not(.alt){position:relative}.sh p,.ab p,.prs li span{text-shadow:0 0 6px var(--bg)}
+/* opening: sketch first, then it gets built */
+.hx .sk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.02);transition:opacity .9s,transform 8s ease-out}.hx .sk img.on{opacity:1;transform:scale(1.13)}.hx .sl img{transition:opacity .9s ease,transform 8s ease-out}.hx .sl img.on{animation:bd 2.9s cubic-bezier(.55,.05,.25,1) 1.5s both}@keyframes bd{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+.hx .sl:after{content:"";position:absolute;inset-inline:0;height:2px;background:linear-gradient(90deg,#0000,#f3cf6a,#0000);top:100%;opacity:0}
+body:has(#sp:not(.out)) .hx .sl img,body:has(#sp:not(.out)) .lw path{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.hx .sl img.on{clip-path:none}#ln .gl,.lw .gl{display:none}}
+@media(max-width:859px){#ln path:not(.gl){opacity:.32}}
