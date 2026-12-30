@@ -4,11 +4,8 @@ var $=function(s){return document.querySelector(s)},ls={get:function(k){try{retu
 var F={};try{F=JSON.parse(ls.get(K)||'{}')}catch(e){}
 var save=function(){ls.set(K,JSON.stringify(F));count()},mute=ls.get(M)==='1',ac;
 // short wooden click, softer double note for the heart
-function snd(kind){if(mute)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();var t=ac.currentTime;
- var n=ac.createBuffer(1,ac.sampleRate*.03,ac.sampleRate),d=n.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,6);
- var s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=n;f.type='bandpass';f.frequency.value=kind==='off'?1300:2300;f.Q.value=1.1;g.gain.value=.55;s.connect(f);f.connect(g);g.connect(ac.destination);s.start(t);
- (kind==='heart'?[[660,0],[990,.07]]:kind==='off'?[[420,0]]:[[880,0]]).forEach(function(x){var o=ac.createOscillator(),q=ac.createGain();o.type='sine';o.frequency.value=x[0];q.gain.setValueAtTime(0,t+x[1]);q.gain.linearRampToValueAtTime(kind==='heart'?.16:.07,t+x[1]+.006);q.gain.exponentialRampToValueAtTime(.0008,t+x[1]+(kind==='heart'?.2:.07));o.connect(q);q.connect(ac.destination);o.start(t+x[1]);o.stop(t+x[1]+.25)})}catch(e){}
- try{navigator.vibrate&&navigator.vibrate(kind==='heart'?18:9)}catch(e){}}
+function snd(kind){if(!mute)try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();var t=ac.currentTime+.005,h=kind==='heart',o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(h?620:kind==='off'?380:520,t);o.frequency.exponentialRampToValueAtTime(h?760:kind==='off'?300:430,t+.05);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(kind==='nav'?.1:.17,t+.004);g.gain.exponentialRampToValueAtTime(.0006,t+(h?.13:.055));o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.16)}catch(e){}
+ if(kind!=='nav')try{navigator.vibrate&&navigator.vibrate(kind==='heart'?14:7)}catch(e){}}
 var tt;function toast(m){var e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){e.classList.remove('on')},1800)}
 function count(){var n=Object.keys(F).length,e=$('#cnt');if(e){e.textContent=n;e.style.display=n?'':'none'}}
 var path=function(id){return (D.IT[id].t==='p'?'/p/':'/c/')+id+'/'},esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
