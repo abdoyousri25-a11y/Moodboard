@@ -146,3 +146,5 @@ body.built .hx .sl img:first-child{animation:none}body.built .hx .hc>*{animation
 .ptr .pxc{position:absolute;left:-3.200%;width:104%;bottom:0;transform-origin:50% 100%;transform:translate3d(calc(var(--x)*-1.800%),calc(3% - var(--p)*3%),0) scale(calc(1.17 + var(--p)*.21));will-change:transform}
 @media(min-width:860px){.ai.me.ptr{margin-top:20px}}
 .se.ab{overflow-x:clip}
+
+.vd1{margin:16px 0 0}.vd1 video{display:block;width:100%;background:#1a1a1c;border:1.5px solid var(--gold)}.vd1 figcaption{text-align:center;font-size:15px;margin-top:8px;opacity:.75}
