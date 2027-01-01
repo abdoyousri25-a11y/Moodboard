@@ -157,3 +157,7 @@ body.built .hx .sl img:first-child{animation:none}body.built .hx .hc>*{animation
 .hpn{position:absolute;z-index:3;bottom:112px;left:50%;transform:translateX(-50%);color:#fff;font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap;text-shadow:0 1px 8px #000}.hpn:before{content:"";display:inline-block;width:22px;height:2px;background:#e3bd5b;vertical-align:5px;margin-inline-end:9px}
 @media(min-width:860px){#sp .wl{inset:-22% -5%;gap:14px}#sp .wl .wc img{margin-bottom:14px}.hpn{bottom:50px;font-size:17px}.hx .hc{padding-bottom:50px}}
 @media(min-width:860px){.pl:has(>:nth-child(4):last-child){grid-template-columns:1fr 1fr}}
+
+.vd1.pt{width:min(100%,calc(82vh*.5625));margin:16px auto 0}
+.vd1.pt video{width:100%}
+@media(min-width:800px){.cmp.pt{max-width:min(1000px,calc(92vh*.667))}}
